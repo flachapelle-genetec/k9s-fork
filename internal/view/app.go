@@ -515,7 +515,9 @@ func (a *App) switchContext(ci *cmd.Interpreter, force bool) error {
 		)
 		a.Flash().Infof("Switching context to %q::%q", contextName, ns)
 		a.ReloadStyles()
-		a.gotoResource(a.forkViewAfterContext(force), "", true, true)
+		if err := a.forkGotoAfterContext(force); err != nil {
+			return err
+		}
 		if a.clusterModel != nil {
 			go a.clusterModel.Reset(a.factory)
 		}
