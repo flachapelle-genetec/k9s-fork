@@ -64,13 +64,15 @@ dockers_v2:
       org.opencontainers.image.created: "{{ .Date }}"
 
 brews:
-  - name: k9s
+  - name: k9s-fork
     repository:
       owner: flachapelle-genetec
       name: k9s-fork
       branch: fork
       token: "{{ .Env.GITHUB_TOKEN }}"
     directory: Formula
+    conflicts:
+      - k9s
     homepage: https://github.com/flachapelle-genetec/k9s-fork
     description: Kubernetes CLI To Manage Your Clusters In Style! (fork)
     license: Apache-2.0
