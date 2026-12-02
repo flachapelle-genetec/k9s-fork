@@ -7,7 +7,6 @@ This is a simple fork of k9s with ux improvements and new features
 ```
 brew tap flachapelle-genetec/k9s-fork https://github.com/flachapelle-genetec/k9s-fork
 brew install k9s-fork
-brew upgrade k9s-fork
 ```
 
 ### Scoop (Windows)
