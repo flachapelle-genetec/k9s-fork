@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.1...v1.0.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **namespace-selection:** fix namespace selection ([b5ff676](https://github.com/flachapelle-genetec/k9s-fork/commit/b5ff6762490b4ed10d9b869f04df6872d0c2a7c1))
+
 ## [1.0.1](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.0...v1.0.1) (2026-12-02)
 
 
