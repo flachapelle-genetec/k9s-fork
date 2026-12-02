@@ -453,6 +453,7 @@ func (a *App) switchNS(ns string) error {
 	if err := a.Config.SetActiveNamespace(ns); err != nil {
 		return err
 	}
+	a.forkPersistNamespace()
 
 	return a.factory.SetActiveNS(ns)
 }
@@ -514,7 +515,7 @@ func (a *App) switchContext(ci *cmd.Interpreter, force bool) error {
 		)
 		a.Flash().Infof("Switching context to %q::%q", contextName, ns)
 		a.ReloadStyles()
-		a.gotoResource(a.Config.ActiveView(), "", true, true)
+		a.gotoResource(a.forkViewAfterContext(force), "", true, true)
 		if a.clusterModel != nil {
 			go a.clusterModel.Reset(a.factory)
 		}

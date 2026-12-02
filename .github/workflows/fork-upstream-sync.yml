@@ -1,0 +1,38 @@
+name: Fork Upstream Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.FORK_BOT_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Sync master with upstream
+        run: gh repo sync "$REPO" --branch master
+
+      - name: Open sync pull request
+        run: |
+          sha="$(gh api "repos/$REPO/commits/master" -q .sha)"
+          if [ "$(gh api "repos/$REPO/compare/fork...$sha" -q .ahead_by)" = "0" ]; then
+            echo "fork already contains upstream master"
+            exit 0
+          fi
+          if gh api "repos/$REPO/git/ref/heads/upstream-sync" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$REPO/git/refs/heads/upstream-sync" -f sha="$sha" -F force=false >/dev/null \
+              || echo "upstream-sync has extra commits; left untouched"
+          else
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/upstream-sync -f sha="$sha" >/dev/null
+          fi
+          if [ -z "$(gh pr list -R "$REPO" --head upstream-sync --base fork --state open --json number -q '.[0].number')" ]; then
+            gh pr create -R "$REPO" --head upstream-sync --base fork \
+              --title "chore(upstream): sync derailed/k9s" \
+              --body "Merges upstream derailed/k9s master into fork. Merge with **Create a merge commit** (no squash/rebase)."
+          fi

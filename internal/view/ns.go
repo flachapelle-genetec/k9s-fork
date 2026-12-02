@@ -44,7 +44,7 @@ func (n *Namespace) bindKeys(aa *ui.KeyActions) {
 func (n *Namespace) switchNs(app *App, _ ui.Tabular, _ *client.GVR, path string) {
 	n.useNamespace(path)
 	_, ns := client.Namespaced(path)
-	app.gotoResource(client.PodGVR.String()+" "+ns, "", false, true)
+	app.gotoResource(app.forkViewAfterNamespace()+" "+ns, "", false, true)
 }
 
 func (n *Namespace) useNsCmd(*tcell.EventKey) *tcell.EventKey {
