@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.2...v1.0.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **skins:** drop stray colon from addColor in skin schema ([#4443](https://github.com/flachapelle-genetec/k9s-fork/issues/4443)) ([762472f](https://github.com/flachapelle-genetec/k9s-fork/commit/762472f0a12d4e1781396715a479a16dd5728e38))
+
 ## [1.0.2](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.1...v1.0.2) (2026-12-02)
 
 
