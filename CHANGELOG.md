@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.3...v1.0.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* upstream sync ([cdd1904](https://github.com/flachapelle-genetec/k9s-fork/commit/cdd19047889101f25c63a426fe5df9ce315310eb))
+
 ## [1.0.3](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.2...v1.0.3) (2026-12-07)
 
 
