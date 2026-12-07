@@ -5,21 +5,21 @@
 class K9sFork < Formula
   desc "Kubernetes CLI To Manage Your Clusters In Style! (fork)"
   homepage "https://github.com/flachapelle-genetec/k9s-fork"
-  version "1.0.3"
+  version "1.0.4"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.3/k9s_Darwin_amd64.tar.gz"
-      sha256 "b6a0df462948def67414b00bafa4fc78bc085f0e9f796d4651412bf00640263e"
+      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.4/k9s_Darwin_amd64.tar.gz"
+      sha256 "0121f4ecfa6fdaa772ea80c185c7867d164f8ce0e2ce07bc858d8f4e72237c51"
 
       define_method(:install) do
         bin.install "k9s"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.3/k9s_Darwin_arm64.tar.gz"
-      sha256 "29333205963eee03f835a1aafd1ab80fd7da57f56fa95bd1d6b681e47ce5eed7"
+      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.4/k9s_Darwin_arm64.tar.gz"
+      sha256 "bb2a5f6c508a612a307f9e21d6072232a0811a52229746391f08d8f3ea49819b"
 
       define_method(:install) do
         bin.install "k9s"
@@ -29,15 +29,15 @@ class K9sFork < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.3/k9s_Linux_amd64.tar.gz"
-      sha256 "ab55d821825fd3c7d8e4262206847dde26eea3b638fa917a7ea10fc8c743593b"
+      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.4/k9s_Linux_amd64.tar.gz"
+      sha256 "6785a72ca4686e09c84ac1b3bacf8521981c597cef8ac2222ce4b36901e52558"
       define_method(:install) do
         bin.install "k9s"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.3/k9s_Linux_arm64.tar.gz"
-      sha256 "458212e0200736237aea2504ce57a06b2004abb1fdf8285fe72151aa0a0cecf0"
+      url "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.4/k9s_Linux_arm64.tar.gz"
+      sha256 "74c3f4c71aace9bc666973c19043f4f2a42eaace51dffbafbd81fd6e86180350"
       define_method(:install) do
         bin.install "k9s"
       end
