@@ -28,6 +28,9 @@
         "skipLatestRevCheck": { "type": "boolean" },
         "disablePodCounting": { "type": "boolean" },
         "defaultView": { "type": "string" },
+        "afterContextView": { "type": "string" },
+        "afterNamespaceView": { "type": "string" },
+        "rememberLastNamespace": { "type": "boolean" },
         "portForwardAddress": { "type": "string" },
         "ui": {
           "type": "object",

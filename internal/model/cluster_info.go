@@ -147,7 +147,7 @@ func (c *ClusterInfo) Refresh() {
 	v1 := NewSemVer(data.K9sVer)
 
 	var latestRev string
-	if !c.cfg.SkipLatestRevCheck {
+	if !c.cfg.SkipLatestRevCheck && forkLatestRevCheck() {
 		latestRev = c.fetchK9sLatestRev()
 	}
 	v2 := NewSemVer(latestRev)

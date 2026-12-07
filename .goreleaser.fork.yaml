@@ -1,0 +1,96 @@
+version: 2
+project_name: k9s
+
+before:
+  hooks:
+    - go mod download
+
+builds:
+  - id: k9s
+    main: ./main.go
+    binary: k9s
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/derailed/k9s/cmd.version=v{{ .Version }} -X github.com/derailed/k9s/cmd.commit={{ .Commit }} -X github.com/derailed/k9s/cmd.date={{ .Date }}
+
+archives:
+  - formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: k9s_{{ title .Os }}_{{ .Arch }}
+
+checksum:
+  name_template: checksums.sha256
+
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: flachapelle-genetec
+    name: k9s-fork
+  mode: keep-existing
+
+dockers_v2:
+  - images:
+      - ghcr.io/flachapelle-genetec/k9s-fork
+    tags:
+      - "{{ .Tag }}"
+      - latest
+    sbom: false
+    dockerfile: packaging/docker/Dockerfile
+    ids:
+      - k9s
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      org.opencontainers.image.source: https://github.com/flachapelle-genetec/k9s-fork
+      org.opencontainers.image.version: "{{ .Version }}"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.created: "{{ .Date }}"
+
+brews:
+  - name: k9s-fork
+    repository:
+      owner: flachapelle-genetec
+      name: k9s-fork
+      branch: fork
+      token: "{{ .Env.GITHUB_TOKEN }}"
+    directory: Formula
+    conflicts:
+      - k9s
+    homepage: https://github.com/flachapelle-genetec/k9s-fork
+    description: Kubernetes CLI To Manage Your Clusters In Style! (fork)
+    license: Apache-2.0
+    install: |
+      bin.install "k9s"
+    test: |
+      system "#{bin}/k9s version"
+    commit_msg_template: "chore(packaging): brew formula {{ .Tag }}"
+    commit_author:
+      name: github-actions[bot]
+      email: 41898282+github-actions[bot]@users.noreply.github.com
+
+scoops:
+  - name: k9s
+    repository:
+      owner: flachapelle-genetec
+      name: k9s-fork
+      branch: fork
+      token: "{{ .Env.GITHUB_TOKEN }}"
+    directory: packaging/scoop
+    commit_msg_template: "chore(packaging): scoop manifest {{ .Tag }}"
