@@ -58,6 +58,8 @@ type Table struct {
 	readOnly       bool
 	noIcon         bool
 	fullGVR        bool
+
+	initialSelection string
 }
 
 // NewTable returns a new table view.
@@ -488,6 +490,7 @@ func (t *Table) UpdateUI(cdata, data *model1.TableData) {
 	})
 
 	t.updateSelection(true)
+	t.forkSelectInitialRow()
 	t.UpdateTitle()
 }
 

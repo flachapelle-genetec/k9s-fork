@@ -366,6 +366,7 @@ func tailLogs(ctx context.Context, logger Logger, opts *LogOptions) LogChan {
 	go func() {
 		defer wg.Done()
 		podOpts := opts.ToPodLogOptions()
+		forkAdjustPodLogOptions(ctx, opts, podOpts)
 
 		// Setup exponential backoff following project pattern
 		bf := backoff.NewExponentialBackOff()
@@ -490,6 +491,12 @@ func readLogs(ctx context.Context, stream io.ReadCloser, out chan<- *LogItem, op
 		bytes, err := r.ReadBytes('\n')
 		if err == nil {
 			item := opts.ToLogItem(tview.EscapeBytes(bytes))
+			if forkLossless(ctx) {
+				if !forkSend(ctx, opts, out, item) {
+					return streamCanceled
+				}
+				continue
+			}
 			select {
 			case <-ctx.Done():
 				return streamCanceled

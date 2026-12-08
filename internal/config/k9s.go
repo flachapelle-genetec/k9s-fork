@@ -52,6 +52,11 @@ type K9s struct {
 	Logger              Logger     `json:"logger" yaml:"logger"`
 	Thresholds          Threshold  `json:"thresholds" yaml:"thresholds"`
 	DefaultView         string     `json:"defaultView" yaml:"defaultView"`
+
+	AfterContextView      string `json:"afterContextView,omitempty" yaml:"afterContextView,omitempty"`
+	AfterNamespaceView    string `json:"afterNamespaceView,omitempty" yaml:"afterNamespaceView,omitempty"`
+	RememberLastNamespace *bool  `json:"rememberLastNamespace,omitempty" yaml:"rememberLastNamespace,omitempty"`
+
 	manualRefreshRate   float32
 	manualReadOnly      *bool
 	manualCommand       *string
@@ -140,6 +145,9 @@ func (k *K9s) Merge(k1 *K9s) {
 
 	k.LiveViewAutoRefresh = k1.LiveViewAutoRefresh
 	k.DefaultView = k1.DefaultView
+	k.AfterContextView = k1.AfterContextView
+	k.AfterNamespaceView = k1.AfterNamespaceView
+	k.RememberLastNamespace = k1.RememberLastNamespace
 	k.ScreenDumpDir = k1.ScreenDumpDir
 	k.RefreshRate = k1.RefreshRate
 	k.APIServerTimeout = k1.APIServerTimeout
@@ -292,7 +300,7 @@ func (k *K9s) ActivateContext(contextName string) (*data.Context, error) {
 
 	k.Validate(k.conn, contextName, ct.Cluster)
 	// If the context specifies a namespace, use it!
-	if ns := ct.Namespace; ns != client.BlankNamespace {
+	if ns := ct.Namespace; ns != client.BlankNamespace && !k.forkKeepSavedNamespace() {
 		k.getActiveConfig().Context.Namespace.Active = ns
 	} else if k.getActiveConfig().Context.Namespace.Active == "" {
 		k.getActiveConfig().Context.Namespace.Active = client.DefaultNamespace
