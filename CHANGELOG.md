@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.4...v1.0.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* **CI:** fix bug with CI ([b811f08](https://github.com/flachapelle-genetec/k9s-fork/commit/b811f0848681f47083c32a38a08b2da93cc40ada))
+
 ## [1.0.4](https://github.com/flachapelle-genetec/k9s-fork/compare/v1.0.3...v1.0.4) (2026-12-07)
 
 
