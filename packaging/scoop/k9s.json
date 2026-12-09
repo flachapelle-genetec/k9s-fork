@@ -1,0 +1,19 @@
+{
+    "version": "1.0.4",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.4/k9s_Windows_amd64.zip",
+            "bin": [
+                "k9s.exe"
+            ],
+            "hash": "9e4adf106093f4f49d0c8bb498b81cc2ffb6b77e768e8cadf12d7b8a25979712"
+        },
+        "arm64": {
+            "url": "https://github.com/flachapelle-genetec/k9s-fork/releases/download/v1.0.4/k9s_Windows_arm64.zip",
+            "bin": [
+                "k9s.exe"
+            ],
+            "hash": "ed32dfa4cfda76393298f2e87309090027f63d5187ad19046637f96440badb55"
+        }
+    }
+}

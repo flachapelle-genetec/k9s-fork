@@ -1,0 +1,45 @@
+name: Fork Upstream Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fork-upstream-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.FORK_BOT_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Sync master with upstream
+        run: gh repo sync "$REPO" --branch master
+
+      - name: Open sync pull request
+        run: |
+          set -euo pipefail
+          sha="$(gh api "repos/$REPO/commits/master" -q .sha)"
+          ahead="$(gh api "repos/$REPO/compare/fork...$sha" -q .ahead_by)"
+          if [ "$ahead" = "0" ]; then
+            echo "fork already contains upstream master"
+            exit 0
+          fi
+          pr="$(gh pr list -R "$REPO" --base fork --state open --limit 1000 \
+            --json number,headRefName,isCrossRepository \
+            -q '[.[] | select(.isCrossRepository == false and (.headRefName | startswith("upstream-sync-")))][0].number // empty')"
+          if [ -n "$pr" ]; then
+            echo "Sync PR #$pr is already open; preserving its branch."
+            exit 0
+          fi
+          branch="upstream-sync-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" >/dev/null
+          gh pr create -R "$REPO" --head "$branch" --base fork \
+            --title "chore(upstream): sync derailed/k9s" \
+            --body "Merges upstream derailed/k9s master into fork. Resolve conflicts on this temporary branch, not master. Merge with **Create a merge commit** (no squash/rebase), then delete the temporary branch."
